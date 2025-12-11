@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <fstream>
+#include <cassert>
 
 //прочитать файл
 
@@ -15,7 +16,7 @@ void readFromFile(const char* fileName, std::string& out) {
 	
 	if (!file) {
 		std::cout << "WHERE IS A FILE?" << std::endl;
-		std::cerr << "I'M NOT ABBLE TO OPEN THIS SHIT" << std::endl;
+		std::cerr << "I'M NOT ABLE TO OPEN THIS SHIT" << std::endl;
 		return; 
 	}
 	
@@ -44,13 +45,16 @@ int main(const int argc, char** argv) {
 		char** begin = argv;
 		char** end = argv + 1;
 		
-		std::cout << "Lets READ a file with name " << argv[1] << std::endl;
+		std::cout << "Lets READ a file with name " <<
+                        puts(argv[1]) << std::endl;
 		std::cout << std::endl;
 		
 		std::string outFrom{};		
 		readFromFile(argv[1], outFrom); //Читаем файл
 
-		//std::cout << outFrom << std::endl; //Выводим на экран        
+		//std::cout << outFrom << std::endl; //Выводим на экран
+
+        assert(!outFrom.empty());
 		
 		parseClass(outFrom);
 		
