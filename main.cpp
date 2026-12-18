@@ -36,7 +36,7 @@ void readFromFile(const char* fileName, std::string& out) {
 
 int main(const int argc, char** argv) {
 	
-	std::cout << "Количество аргументов = " << argc << std::endl;
+	std::cout << "Args Count = " << argc << std::endl;
 	std::cout << std::endl;
 	
 	if (argc > 1) {
@@ -66,4 +66,3 @@ int main(const int argc, char** argv) {
 	
 	return 0;
 }
-//Code in Jet Brains CLion thanks them all
