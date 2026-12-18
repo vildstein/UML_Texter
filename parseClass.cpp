@@ -18,8 +18,10 @@ bool isStartsWithCharactersAndNotEmpty(const char ch, const std::string& string)
 }
 
 void removeEmptyStringsFromStringVector(std::vector<std::string>& stringList) {
-    auto isStringEmpty = [&](const std::string& str)->bool { return str.empty(); };
-    const auto removeIt = std::remove_if(stringList.begin(), stringList.end(),isStringEmpty);
+	auto isStringEmpty = [&](const std::string& str)->bool {
+		return str.empty();
+	};
+	const auto removeIt = std::remove_if(stringList.begin(), stringList.end(), isStringEmpty);
     stringList.erase(removeIt, stringList.end());
 }
 

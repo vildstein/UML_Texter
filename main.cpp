@@ -20,11 +20,7 @@ void readFromFile(const char* fileName, std::string& out) {
 		return; 
 	}
 	
-	std::string readedLine{};
-	//while(std::getline(file, readedLine)) {
-	//	out.append(readedLine + '\n');
-	//}
-
+//	std::string readedLine{};
 	char ch{'0'};
 
 	while(file.get(ch)) {
@@ -63,6 +59,8 @@ int main(const int argc, char** argv) {
 		std::cout << "Exit" << std::endl;
 		exit(1);
 	}
+
+//	system("pause");
 	
 	return 0;
 }
