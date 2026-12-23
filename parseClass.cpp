@@ -18,7 +18,7 @@ bool isStartsWithCharactersAndNotEmpty(const char ch, const std::string& string)
 }
 
 void removeEmptyStringsFromStringVector(std::vector<std::string>& stringList) {
-	auto isStringEmpty = [&](const std::string& str)->bool {
+	auto isStringEmpty = [](const std::string& str)->bool {
 		return str.empty();
 	};
 	const auto removeIt = std::remove_if(stringList.begin(), stringList.end(), isStringEmpty);
@@ -58,15 +58,21 @@ void removeForwardClassDeclaration() {
 
 }
 
+void removeOneLineComment(std::string& string ) {
+	std::string slash{"//"};
+	auto it = std::search(string.begin(), string.end(), slash.begin(), slash.end());
 
+	if (it != string.end()) {
+//		const auto removeIt = std::remove(string.begin(), string.end(), ch);
+		string.erase(it, string.end());
+	}
 
-
-
+}
 
 void parseClass(const std::string& headerFile) {
 
-   std::string str{};
-   std::vector<std::string> stringVector{};
+   std::string str;
+   std::vector<std::string> stringVector;
    
     for (const auto& ch : headerFile) {
         if (ch != '\n') {
@@ -81,25 +87,24 @@ void parseClass(const std::string& headerFile) {
 
     //Remove Tabs from beginning of the string
     for (auto& string : stringVector) {
-        if (isStartsWithCharactersAndNotEmpty('\t',string)) {
+		if (isStartsWithCharactersAndNotEmpty('\t', string)) {
             removeCharacterFromString('\t', string);
         }
     }
     //remove spaces from the beginning of the string
     for (auto& string : stringVector) {
-        if (isStartsWithCharactersAndNotEmpty(' ',string)) {
+		if (isStartsWithCharactersAndNotEmpty(' ', string)) {
             removeCharactersFromBeginningOfString(' ', string);
         }
     }
 
-    //Remove Macro And OneLineComments
+	//Remove Macro
     for (auto& string : stringVector) {
-        if (isStartsWithCharactersAndNotEmpty('#',string) || isOneLineComment(string)) {
+		if (isStartsWithCharactersAndNotEmpty('#', string)) {
             string.clear();
         }
     }
-    //Remove empty strings
-    removeEmptyStringsFromStringVector(stringVector);
+
 
     //Remove Class Forward Declaration
 
@@ -109,8 +114,22 @@ void parseClass(const std::string& headerFile) {
     //remove comments
 
     // 1. Remove OneLightComment
+	for (auto& str : stringVector) {
+		removeOneLineComment(str);
+	}
 
     // 2. Remove MultiLineComments
+
+
+	//remove empty strings
+//	for (auto& string : stringVector) {
+//		if (isStartsWithCharactersAndNotEmpty(char('/n'), string)) {
+//			removeCharactersFromBeginningOfString(' ', string);
+//		}
+//	}
+
+	//Remove empty strings
+	removeEmptyStringsFromStringVector(stringVector);
 
 
     //Vector OutPut

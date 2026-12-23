@@ -19,8 +19,7 @@ void readFromFile(const char* fileName, std::string& out) {
 		std::cerr << "I'M NOT ABLE TO OPEN THIS SHIT" << std::endl;
 		return; 
 	}
-	
-//	std::string readedLine{};
+
 	char ch{'0'};
 
 	while(file.get(ch)) {
@@ -41,11 +40,10 @@ int main(const int argc, char** argv) {
 		char** begin = argv;
 		char** end = argv + 1;
 		
-		std::cout << "Lets READ a file with name " <<
-                        puts(argv[1]) << std::endl;
+		std::cout << "Lets READ a file with name " << puts(argv[1]) << std::endl;
 		std::cout << std::endl;
 		
-		std::string outFrom{};		
+		std::string outFrom;
 		readFromFile(argv[1], outFrom); //Читаем файл
 
 		//std::cout << outFrom << std::endl; //Выводим на экран
